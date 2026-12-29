@@ -1,0 +1,14 @@
+# SMARD data stays local: the licensing of wholesale prices is under review
+data/
+dist/
+build/
+*.egg-info/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.databricks/
+spark-warehouse/
+metastore_db/
+derby.log
+.DS_Store

@@ -1,0 +1,15 @@
+# Local and CI runs only. Databricks already provides Spark and Delta.
+pyspark==4.3.0
+delta-spark==4.5.0
+requests>=2.32
+holidays==0.111
+pytest==8.4.2
+# Charts for docs/analysis.md
+matplotlib>=3.10
+# Error analysis (phase 6)
+shap==0.54.1
+# Models (phase 4)
+scikit-learn==1.10.0
+pandas>=2.2
+# Tracking and registry (phase 5)
+mlflow==3.19.0
