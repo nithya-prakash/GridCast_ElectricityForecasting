@@ -1,0 +1,19 @@
+{
+  "config": {
+    "model": "boosting",
+    "window": "3y",
+    "target": "vs_week",
+    "params": {
+      "loss": "absolute_error",
+      "max_leaf_nodes": 31,
+      "learning_rate": 0.05,
+      "max_iter": 300
+    },
+    "features": "A"
+  },
+  "spike threshold": 138.47,
+  "final test": [
+    "2025-12",
+    "2026-11"
+  ]
+}

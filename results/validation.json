@@ -1,0 +1,977 @@
+{
+  "period": [
+    "2024-12",
+    "2025-11"
+  ],
+  "spike threshold": 138.47,
+  "baselines": {
+    "same hour yesterday": {
+      "overall": {
+        "hours": 8760,
+        "mae": 28.1,
+        "rmse": 45.97,
+        "bias": 0.04
+      },
+      "negative prices": {
+        "hours": 584,
+        "mae": 27.04,
+        "rmse": 42.22,
+        "bias": 17.21
+      },
+      "normal prices": {
+        "hours": 7167,
+        "mae": 24.33,
+        "rmse": 35.69,
+        "bias": 1.73
+      },
+      "price spikes": {
+        "hours": 1009,
+        "mae": 55.48,
+        "rmse": 90.95,
+        "bias": -21.86
+      },
+      "winter": {
+        "hours": 2160,
+        "mae": 35.85,
+        "rmse": 61.36,
+        "bias": -0.27
+      },
+      "spring": {
+        "hours": 2207,
+        "mae": 25.33,
+        "rmse": 38.24,
+        "bias": 0.59
+      },
+      "summer": {
+        "hours": 2208,
+        "mae": 21.22,
+        "rmse": 32.57,
+        "bias": 0.14
+      },
+      "autumn": {
+        "hours": 2185,
+        "mae": 30.18,
+        "rmse": 46.93,
+        "bias": -0.29
+      },
+      "mae by month": {
+        "2024-12": 45.21,
+        "2025-01": 39.32,
+        "2025-02": 21.67,
+        "2025-03": 26.73,
+        "2025-04": 24.81,
+        "2025-05": 24.43,
+        "2025-06": 27.27,
+        "2025-07": 17.71,
+        "2025-08": 18.89,
+        "2025-09": 33.41,
+        "2025-10": 29.56,
+        "2025-11": 27.59
+      }
+    },
+    "same hour last week": {
+      "overall": {
+        "hours": 8760,
+        "mae": 36.76,
+        "rmse": 60.1,
+        "bias": -0.66
+      },
+      "negative prices": {
+        "hours": 584,
+        "mae": 43.32,
+        "rmse": 61.1,
+        "bias": 32.47
+      },
+      "normal prices": {
+        "hours": 7167,
+        "mae": 32.88,
+        "rmse": 53.1,
+        "bias": 3.24
+      },
+      "price spikes": {
+        "hours": 1009,
+        "mae": 60.54,
+        "rmse": 95.73,
+        "bias": -47.49
+      },
+      "winter": {
+        "hours": 2160,
+        "mae": 56.08,
+        "rmse": 89.95,
+        "bias": -1.78
+      },
+      "spring": {
+        "hours": 2207,
+        "mae": 30.03,
+        "rmse": 43.42,
+        "bias": 3.96
+      },
+      "summer": {
+        "hours": 2208,
+        "mae": 22.23,
+        "rmse": 35.89,
+        "bias": -2.32
+      },
+      "autumn": {
+        "hours": 2185,
+        "mae": 39.14,
+        "rmse": 57.22,
+        "bias": -2.53
+      },
+      "mae by month": {
+        "2024-12": 74.07,
+        "2025-01": 54.45,
+        "2025-02": 37.98,
+        "2025-03": 35.71,
+        "2025-04": 26.41,
+        "2025-05": 27.86,
+        "2025-06": 27.99,
+        "2025-07": 18.84,
+        "2025-08": 20.05,
+        "2025-09": 41.1,
+        "2025-10": 43.47,
+        "2025-11": 32.68
+      }
+    }
+  },
+  "best": {
+    "config": {
+      "model": "boosting",
+      "window": "3y",
+      "target": "vs_week",
+      "params": {
+        "loss": "absolute_error",
+        "max_leaf_nodes": 31,
+        "learning_rate": 0.05,
+        "max_iter": 300
+      },
+      "features": "A"
+    },
+    "scores": {
+      "overall": {
+        "hours": 8760,
+        "mae": 23.6,
+        "rmse": 38.23,
+        "bias": 0.78
+      },
+      "negative prices": {
+        "hours": 584,
+        "mae": 33.75,
+        "rmse": 43.85,
+        "bias": 31.24
+      },
+      "normal prices": {
+        "hours": 7167,
+        "mae": 19.21,
+        "rmse": 26.75,
+        "bias": 4.23
+      },
+      "price spikes": {
+        "hours": 1009,
+        "mae": 48.85,
+        "rmse": 80.59,
+        "bias": -41.36
+      },
+      "winter": {
+        "hours": 2160,
+        "mae": 32.1,
+        "rmse": 53.48,
+        "bias": -7.51
+      },
+      "spring": {
+        "hours": 2207,
+        "mae": 20.73,
+        "rmse": 29.23,
+        "bias": 3.51
+      },
+      "summer": {
+        "hours": 2208,
+        "mae": 17.38,
+        "rmse": 26.51,
+        "bias": 4.67
+      },
+      "autumn": {
+        "hours": 2185,
+        "mae": 24.37,
+        "rmse": 38.2,
+        "bias": 2.29
+      },
+      "mae by month": {
+        "2024-12": 40.87,
+        "2025-01": 33.13,
+        "2025-02": 21.23,
+        "2025-03": 22.79,
+        "2025-04": 18.61,
+        "2025-05": 20.71,
+        "2025-06": 22.79,
+        "2025-07": 15.17,
+        "2025-08": 14.37,
+        "2025-09": 26.4,
+        "2025-10": 23.66,
+        "2025-11": 23.07
+      }
+    },
+    "rule": {
+      "passed": true,
+      "months won": {
+        "same hour yesterday": 12,
+        "same hour last week": 12
+      },
+      "months": 12
+    }
+  },
+  "gain over baselines, 95% range": {
+    "same hour yesterday": [
+      2.87,
+      6.07
+    ],
+    "same hour last week": [
+      9.49,
+      17.79
+    ]
+  },
+  "with more information": {
+    "B": {
+      "overall": {
+        "hours": 8760,
+        "mae": 23.9,
+        "rmse": 38.31,
+        "bias": 1.2
+      },
+      "negative prices": {
+        "hours": 584,
+        "mae": 33.58,
+        "rmse": 43.5,
+        "bias": 30.51
+      },
+      "normal prices": {
+        "hours": 7167,
+        "mae": 19.69,
+        "rmse": 27.35,
+        "bias": 4.72
+      },
+      "price spikes": {
+        "hours": 1009,
+        "mae": 48.26,
+        "rmse": 79.58,
+        "bias": -40.73
+      },
+      "winter": {
+        "hours": 2160,
+        "mae": 32.66,
+        "rmse": 53.45,
+        "bias": -6.81
+      },
+      "spring": {
+        "hours": 2207,
+        "mae": 20.81,
+        "rmse": 29.33,
+        "bias": 4.23
+      },
+      "summer": {
+        "hours": 2208,
+        "mae": 17.71,
+        "rmse": 26.64,
+        "bias": 4.12
+      },
+      "autumn": {
+        "hours": 2185,
+        "mae": 24.64,
+        "rmse": 38.38,
+        "bias": 3.12
+      },
+      "mae by month": {
+        "2024-12": 42.95,
+        "2025-01": 32.25,
+        "2025-02": 21.71,
+        "2025-03": 23.45,
+        "2025-04": 18.4,
+        "2025-05": 20.51,
+        "2025-06": 23.45,
+        "2025-07": 15.26,
+        "2025-08": 14.6,
+        "2025-09": 27.07,
+        "2025-10": 24.29,
+        "2025-11": 22.57
+      }
+    },
+    "C": {
+      "overall": {
+        "hours": 8760,
+        "mae": 15.12,
+        "rmse": 27.75,
+        "bias": -1.48
+      },
+      "negative prices": {
+        "hours": 584,
+        "mae": 12.69,
+        "rmse": 23.7,
+        "bias": 7.42
+      },
+      "normal prices": {
+        "hours": 7167,
+        "mae": 12.41,
+        "rmse": 17.09,
+        "bias": 0.67
+      },
+      "price spikes": {
+        "hours": 1009,
+        "mae": 35.77,
+        "rmse": 65.47,
+        "bias": -21.91
+      },
+      "winter": {
+        "hours": 2160,
+        "mae": 21.86,
+        "rmse": 42.01,
+        "bias": -8.84
+      },
+      "spring": {
+        "hours": 2207,
+        "mae": 13.93,
+        "rmse": 20.7,
+        "bias": 4.83
+      },
+      "summer": {
+        "hours": 2208,
+        "mae": 11.37,
+        "rmse": 18.64,
+        "bias": -1.37
+      },
+      "autumn": {
+        "hours": 2185,
+        "mae": 13.46,
+        "rmse": 23.63,
+        "bias": -0.68
+      },
+      "mae by month": {
+        "2024-12": 30.82,
+        "2025-01": 20.47,
+        "2025-02": 13.47,
+        "2025-03": 14.89,
+        "2025-04": 14.47,
+        "2025-05": 12.45,
+        "2025-06": 12.79,
+        "2025-07": 10.41,
+        "2025-08": 10.95,
+        "2025-09": 13.19,
+        "2025-10": 12.82,
+        "2025-11": 14.37
+      }
+    }
+  },
+  "all candidates": [
+    {
+      "config": {
+        "model": "boosting",
+        "window": "3y",
+        "target": "vs_week",
+        "params": {
+          "loss": "absolute_error",
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.05,
+          "max_iter": 300
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 23.6,
+      "rmse": 38.23,
+      "bias": 0.78
+    },
+    {
+      "config": {
+        "model": "boosting",
+        "window": "3y",
+        "target": "price",
+        "params": {
+          "loss": "absolute_error",
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.05,
+          "max_iter": 300
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 23.73,
+      "rmse": 38.26,
+      "bias": 2.9
+    },
+    {
+      "config": {
+        "model": "boosting",
+        "window": "3y",
+        "target": "vs_week",
+        "params": {
+          "loss": "absolute_error",
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.05,
+          "max_iter": 300
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 23.95,
+      "rmse": 38.41,
+      "bias": 1.53
+    },
+    {
+      "config": {
+        "model": "boosting",
+        "window": "3y",
+        "target": "price",
+        "params": {
+          "loss": "absolute_error",
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.05,
+          "max_iter": 300
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 23.95,
+      "rmse": 38.7,
+      "bias": 2.39
+    },
+    {
+      "config": {
+        "model": "boosting",
+        "window": "1y",
+        "target": "price",
+        "params": {
+          "loss": "absolute_error",
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.05,
+          "max_iter": 300
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 23.96,
+      "rmse": 39.02,
+      "bias": -0.88
+    },
+    {
+      "config": {
+        "model": "boosting",
+        "window": "1y",
+        "target": "price",
+        "params": {
+          "loss": "absolute_error",
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.05,
+          "max_iter": 300
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 24.03,
+      "rmse": 39.3,
+      "bias": -0.84
+    },
+    {
+      "config": {
+        "model": "boosting",
+        "window": "all",
+        "target": "price",
+        "params": {
+          "loss": "absolute_error",
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.05,
+          "max_iter": 300
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 24.13,
+      "rmse": 38.84,
+      "bias": 3.26
+    },
+    {
+      "config": {
+        "model": "boosting",
+        "window": "all",
+        "target": "vs_week",
+        "params": {
+          "loss": "absolute_error",
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.05,
+          "max_iter": 300
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 24.18,
+      "rmse": 38.61,
+      "bias": 1.89
+    },
+    {
+      "config": {
+        "model": "boosting",
+        "window": "all",
+        "target": "vs_week",
+        "params": {
+          "loss": "absolute_error",
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.05,
+          "max_iter": 300
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 24.24,
+      "rmse": 38.59,
+      "bias": 1.97
+    },
+    {
+      "config": {
+        "model": "boosting",
+        "window": "all",
+        "target": "price",
+        "params": {
+          "loss": "absolute_error",
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.05,
+          "max_iter": 300
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 24.29,
+      "rmse": 38.95,
+      "bias": 2.92
+    },
+    {
+      "config": {
+        "model": "boosting",
+        "window": "3y",
+        "target": "vs_week",
+        "params": {
+          "loss": "squared_error",
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.05,
+          "max_iter": 300
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 24.36,
+      "rmse": 38.26,
+      "bias": -0.81
+    },
+    {
+      "config": {
+        "model": "boosting",
+        "window": "all",
+        "target": "vs_week",
+        "params": {
+          "loss": "squared_error",
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.05,
+          "max_iter": 300
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 24.58,
+      "rmse": 38.37,
+      "bias": 0.61
+    },
+    {
+      "config": {
+        "model": "boosting",
+        "window": "all",
+        "target": "price",
+        "params": {
+          "loss": "squared_error",
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.05,
+          "max_iter": 300
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 24.61,
+      "rmse": 38.89,
+      "bias": 1.1
+    },
+    {
+      "config": {
+        "model": "boosting",
+        "window": "3y",
+        "target": "vs_week",
+        "params": {
+          "loss": "squared_error",
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.05,
+          "max_iter": 300
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 24.71,
+      "rmse": 38.49,
+      "bias": -0.78
+    },
+    {
+      "config": {
+        "model": "ridge",
+        "window": "all",
+        "target": "vs_week",
+        "params": {
+          "alpha": 100.0
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 24.75,
+      "rmse": 38.65,
+      "bias": 1.03
+    },
+    {
+      "config": {
+        "model": "boosting",
+        "window": "3y",
+        "target": "price",
+        "params": {
+          "loss": "squared_error",
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.05,
+          "max_iter": 300
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 24.81,
+      "rmse": 39.02,
+      "bias": 0.38
+    },
+    {
+      "config": {
+        "model": "ridge",
+        "window": "all",
+        "target": "price",
+        "params": {
+          "alpha": 100.0
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 24.82,
+      "rmse": 38.78,
+      "bias": 1.12
+    },
+    {
+      "config": {
+        "model": "ridge",
+        "window": "all",
+        "target": "price",
+        "params": {
+          "alpha": 1.0
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 24.85,
+      "rmse": 38.81,
+      "bias": 1.04
+    },
+    {
+      "config": {
+        "model": "ridge",
+        "window": "all",
+        "target": "vs_week",
+        "params": {
+          "alpha": 1.0
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 24.85,
+      "rmse": 38.8,
+      "bias": 1.04
+    },
+    {
+      "config": {
+        "model": "boosting",
+        "window": "all",
+        "target": "price",
+        "params": {
+          "loss": "squared_error",
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.05,
+          "max_iter": 300
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 24.87,
+      "rmse": 39.11,
+      "bias": 1.95
+    },
+    {
+      "config": {
+        "model": "boosting",
+        "window": "all",
+        "target": "vs_week",
+        "params": {
+          "loss": "squared_error",
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.05,
+          "max_iter": 300
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 24.95,
+      "rmse": 38.53,
+      "bias": 0.47
+    },
+    {
+      "config": {
+        "model": "boosting",
+        "window": "1y",
+        "target": "price",
+        "params": {
+          "loss": "squared_error",
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.05,
+          "max_iter": 300
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 25.32,
+      "rmse": 39.48,
+      "bias": 0.05
+    },
+    {
+      "config": {
+        "model": "boosting",
+        "window": "3y",
+        "target": "price",
+        "params": {
+          "loss": "squared_error",
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.05,
+          "max_iter": 300
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 25.34,
+      "rmse": 40.05,
+      "bias": 0.77
+    },
+    {
+      "config": {
+        "model": "boosting",
+        "window": "1y",
+        "target": "vs_week",
+        "params": {
+          "loss": "absolute_error",
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.05,
+          "max_iter": 300
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 25.41,
+      "rmse": 40.91,
+      "bias": 1.05
+    },
+    {
+      "config": {
+        "model": "boosting",
+        "window": "1y",
+        "target": "price",
+        "params": {
+          "loss": "squared_error",
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.05,
+          "max_iter": 300
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 25.53,
+      "rmse": 39.67,
+      "bias": -0.28
+    },
+    {
+      "config": {
+        "model": "boosting",
+        "window": "1y",
+        "target": "vs_week",
+        "params": {
+          "loss": "absolute_error",
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.05,
+          "max_iter": 300
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 25.55,
+      "rmse": 40.92,
+      "bias": 0.81
+    },
+    {
+      "config": {
+        "model": "ridge",
+        "window": "3y",
+        "target": "vs_week",
+        "params": {
+          "alpha": 100.0
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 25.61,
+      "rmse": 39.09,
+      "bias": 1.2
+    },
+    {
+      "config": {
+        "model": "ridge",
+        "window": "3y",
+        "target": "price",
+        "params": {
+          "alpha": 100.0
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 25.68,
+      "rmse": 39.28,
+      "bias": 1.44
+    },
+    {
+      "config": {
+        "model": "ridge",
+        "window": "3y",
+        "target": "price",
+        "params": {
+          "alpha": 1.0
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 25.81,
+      "rmse": 39.4,
+      "bias": 1.3
+    },
+    {
+      "config": {
+        "model": "ridge",
+        "window": "3y",
+        "target": "vs_week",
+        "params": {
+          "alpha": 1.0
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 25.81,
+      "rmse": 39.4,
+      "bias": 1.29
+    },
+    {
+      "config": {
+        "model": "boosting",
+        "window": "1y",
+        "target": "vs_week",
+        "params": {
+          "loss": "squared_error",
+          "max_leaf_nodes": 15,
+          "learning_rate": 0.05,
+          "max_iter": 300
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 26.42,
+      "rmse": 40.69,
+      "bias": 2.31
+    },
+    {
+      "config": {
+        "model": "boosting",
+        "window": "1y",
+        "target": "vs_week",
+        "params": {
+          "loss": "squared_error",
+          "max_leaf_nodes": 31,
+          "learning_rate": 0.05,
+          "max_iter": 300
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 26.59,
+      "rmse": 41.01,
+      "bias": 2.77
+    },
+    {
+      "config": {
+        "model": "ridge",
+        "window": "1y",
+        "target": "vs_week",
+        "params": {
+          "alpha": 100.0
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 26.76,
+      "rmse": 40.29,
+      "bias": -6.52
+    },
+    {
+      "config": {
+        "model": "ridge",
+        "window": "1y",
+        "target": "price",
+        "params": {
+          "alpha": 100.0
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 27.23,
+      "rmse": 40.63,
+      "bias": -8.1
+    },
+    {
+      "config": {
+        "model": "ridge",
+        "window": "1y",
+        "target": "vs_week",
+        "params": {
+          "alpha": 1.0
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 28.54,
+      "rmse": 41.66,
+      "bias": -10.51
+    },
+    {
+      "config": {
+        "model": "ridge",
+        "window": "1y",
+        "target": "price",
+        "params": {
+          "alpha": 1.0
+        },
+        "features": "A"
+      },
+      "hours": 8760,
+      "mae": 28.55,
+      "rmse": 41.67,
+      "bias": -10.54
+    }
+  ]
+}
