@@ -1,0 +1,166 @@
+# Databricks Asset Bundle: schema, landing volume, MLflow experiment and jobs, as code.
+#   databricks bundle deploy
+#   databricks fs cp -r data/batches dbfs:/Volumes/workspace/gridcast/landing
+#   databricks bundle run pipeline
+#   databricks bundle run models --params command=train
+bundle:
+  name: gridcast
+
+variables:
+  catalog:
+    description: Unity Catalog catalog; "workspace" is the default one in Free Edition
+    default: workspace
+  schema:
+    default: gridcast
+
+artifacts:
+  wheel:
+    type: whl
+    build: uv build --wheel
+    dynamic_version: true # a new version on every deploy, so Databricks never reuses old code
+
+resources:
+  schemas:
+    gridcast:
+      catalog_name: ${var.catalog}
+      name: ${var.schema}
+      comment: German electricity-market data from SMARD (Bundesnetzagentur | SMARD.de)
+
+  volumes:
+    landing:
+      catalog_name: ${var.catalog}
+      schema_name: ${resources.schemas.gridcast.name}
+      name: landing
+      volume_type: MANAGED
+      comment: Batches of original SMARD responses, written by the downloader
+
+  experiments:
+    tracking:
+      name: /Shared/gridcast
+
+  jobs:
+    pipeline:
+      name: gridcast-pipeline
+      max_concurrent_runs: 1
+      timeout_seconds: 3600
+      schedule: # before the 11:00 cutoff
+        quartz_cron_expression: "0 15 10 * * ?"
+        timezone_id: Europe/Berlin
+        pause_status: PAUSED
+      parameters:
+        - name: schema
+          default: ${var.catalog}.${var.schema}
+        - name: landing
+          default: /Volumes/${var.catalog}/${var.schema}/landing
+      tasks:
+        - task_key: download # new and changed SMARD weeks, straight into the landing volume
+          max_retries: 2 # safe: every step can run twice without changing the result
+          min_retry_interval_millis: 60000
+          environment_key: default
+          python_wheel_task:
+            package_name: gridcast
+            entry_point: gridcast-download
+            parameters: [--data-dir, "{{job.parameters.landing}}/source", --batches, "{{job.parameters.landing}}"]
+        - task_key: bronze
+          depends_on: [{ task_key: download }]
+          max_retries: 2
+          min_retry_interval_millis: 60000
+          environment_key: default
+          spark_python_task: &step
+            python_file: ./jobs/run_step.py
+            parameters: [bronze, --schema, "{{job.parameters.schema}}", --landing, "{{job.parameters.landing}}"]
+        - task_key: silver
+          max_retries: 2
+          min_retry_interval_millis: 60000
+          depends_on: [{ task_key: bronze }]
+          environment_key: default
+          spark_python_task:
+            <<: *step
+            parameters: [silver, --schema, "{{job.parameters.schema}}"]
+        - task_key: reconcile
+          max_retries: 0 # bad data stays bad, so do not spend quota on a second try
+          disable_auto_optimization: true
+          depends_on: [{ task_key: silver }]
+          environment_key: default
+          spark_python_task:
+            <<: *step
+            parameters: [reconcile, --schema, "{{job.parameters.schema}}", --landing, "{{job.parameters.landing}}"]
+        - task_key: quality
+          max_retries: 0 # bad data stays bad, so do not spend quota on a second try
+          disable_auto_optimization: true
+          depends_on: [{ task_key: silver }]
+          environment_key: default
+          spark_python_task:
+            <<: *step
+            parameters: [quality, --schema, "{{job.parameters.schema}}"]
+        - task_key: gold # skipped if reconcile or quality fails
+          max_retries: 2
+          min_retry_interval_millis: 60000
+          depends_on: [{ task_key: reconcile }, { task_key: quality }]
+          environment_key: default
+          spark_python_task:
+            <<: *step
+            parameters: [gold, --schema, "{{job.parameters.schema}}"]
+        - task_key: features # skipped if reconcile or quality fails
+          max_retries: 0
+          disable_auto_optimization: true
+          depends_on: [{ task_key: reconcile }, { task_key: quality }]
+          environment_key: default
+          spark_python_task:
+            <<: *step
+            parameters: [features, --schema, "{{job.parameters.schema}}"]
+        - task_key: forecast # the champion predicts the next day
+          max_retries: 1 # most errors here, such as a missing champion, do not fix themselves
+          min_retry_interval_millis: 60000
+          depends_on: [{ task_key: features }]
+          environment_key: models
+          spark_python_task: &model_step
+            python_file: ./jobs/run_mlops.py
+            parameters: [forecast, --schema, "{{job.parameters.schema}}", --experiment, "${resources.experiments.tracking.name}"]
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "4" # Python 3.12
+            dependencies:
+              - ./dist/*.whl
+        - &model_environment
+          environment_key: models
+          spec:
+            environment_version: "4"
+            dependencies: # the same versions as in requirements-spark.txt
+              - ./dist/*.whl
+              - mlflow==3.19.0
+              - scikit-learn==1.10.0
+
+    models: # retrains monthly; reproduce and log-results are started by hand
+      name: gridcast-models
+      max_concurrent_runs: 1
+      timeout_seconds: 1800
+      schedule: # the promotion rules decide whether the new version is used
+        quartz_cron_expression: "0 0 12 1 * ?"
+        timezone_id: Europe/Berlin
+        pause_status: PAUSED
+      parameters:
+        - name: command
+          default: train
+      tasks:
+        - task_key: models
+          max_retries: 0 # a second try would register a second version
+          disable_auto_optimization: true
+          environment_key: models
+          spark_python_task:
+            <<: *model_step
+            parameters:
+              - "{{job.parameters.command}}"
+              - --schema
+              - ${var.catalog}.${var.schema}
+              - --experiment
+              - ${resources.experiments.tracking.name}
+              - --results
+              - ${workspace.file_path}/results
+      environments:
+        - *model_environment
+
+targets:
+  free:
+    default: true
