@@ -1,0 +1,15 @@
+point,role,lat,lon,grid_lat,grid_lon
+husum,onshore,54.5,9.05,54.5,9
+aurich,onshore,53.45,7.5,53.5,7.5
+guestrow,onshore,53.8,12.2,53.75,12.25
+uckermark,onshore,53.2,13.85,53.25,13.75
+boerde,onshore,52.1,11.3,52,11.25
+german_bight,offshore,54.25,6.5,54.25,6.5
+baltic_sea,offshore,54.75,13.5,54.75,13.5
+munich,city,48.15,11.55,48.25,11.5
+nuremberg,city,49.45,11.1,49.5,11
+stuttgart,city,48.8,9.2,48.75,9.25
+cologne,city,50.95,6.95,51,7
+leipzig,city,51.35,12.4,51.25,12.5
+berlin,city,52.5,13.4,52.5,13.5
+hamburg,city,53.55,10,53.5,10

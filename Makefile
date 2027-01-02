@@ -1,7 +1,7 @@
 SPARK = docker run --rm --memory 3g -v "$(CURDIR):/work" gridcast-spark
 VOLUME = dbfs:/Volumes/workspace/gridcast/landing
 
-.PHONY: help image download pipeline test validate final-test analysis lint deploy upload run train reproduce log-results
+.PHONY: help image download pipeline test validate final-test analysis merit-order r-test lint deploy upload run train reproduce log-results
 help:      ## show the commands
 	@grep -E '^[a-z-]+:.*##' Makefile
 image:     ## build the local Spark image
@@ -23,6 +23,11 @@ final-test: ## judge the frozen model on the final test year (works only once)
 analysis:  ## redraw the charts in docs/analysis.md and docs/error-analysis.md
 	$(SPARK) python analysis/market_analysis.py
 	$(SPARK) python analysis/error_analysis.py
+merit-order: ## export the SMARD hours and run the R merit-order study (docs/merit-order.md)
+	$(SPARK) python analysis/merit_order/export_smard.py
+	Rscript analysis/merit_order/study.R
+r-test:    ## run the R tests of the merit-order study
+	cd analysis/merit_order && Rscript -e 'testthat::test_dir("tests", stop_on_failure = TRUE)'
 lint:      ## check style
 	uvx ruff check . && uvx ruff format --check .
 deploy:    ## create or update the schema, volume and job on Databricks
