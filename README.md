@@ -1,6 +1,6 @@
 # GridCast
 
-Forecasts Germany's next-day electricity prices from public SMARD data, with a tested Delta lakehouse on Databricks.
+Forecasts Germany's next-day electricity prices from public SMARD data, with a tested Delta lakehouse on Databricks and an R study of how much wind and solar lower them.
 
 **Result:** 12.88% lower average error (MAE) than "same hour yesterday", on a year the model had never seen.
 
@@ -15,7 +15,8 @@ Forecasts Germany's next-day electricity prices from public SMARD data, with a t
 - **No data leakage:** forecasts use only what was known at 11:00 the day before, proven by tests.
 - **Honest evaluation:** 36 candidates compared on one year, the winner tested once on the next.
 - **MLOps:** MLflow tracking, model registry and promotion rules; a registered model can be retrained with identical predictions.
-- **76 automated tests,** all passing on GitHub Actions
+- **Causal study in R:** with weather as instruments, 1 GW more wind lowered the price by 2.77 EUR/MWh and 1 GW more solar by 4.50; both peaked in 2022.
+- **83 Python and 21 R tests,** all passing on GitHub Actions
 
 ## Architecture
 
@@ -42,7 +43,7 @@ flowchart TB
 
   subgraph CODE["Code quality"]
     direction LR
-    A["GitHub Actions<br/>on every push"] --> Y["Pytest<br/>76 tests"]
+    A["GitHub Actions<br/>on every push"] --> Y["Pytest and testthat<br/>83 + 21 tests"]
   end
 
   LOCAL -->|batch + manifest| DATA
@@ -71,6 +72,7 @@ Download, data steps and forecast run in one job. Training is a second job; the 
 | scikit-learn, pandas, NumPy | Models and evaluation; about 72,000 rows fit easily in memory |
 | MLflow | Experiment tracking and model registry |
 | Pytest, Docker, GitHub Actions | Tests with local Spark in a container, on every push |
+| R: fixest, data.table, ggplot2, testthat | The merit-order study: instrumental variables with many fixed effects |
 
 ## Safe updates with Delta `MERGE`
 
@@ -140,6 +142,22 @@ Prices follow residual load (demand minus wind and solar) closely: the correlati
 
 ![Mean price by residual load](docs/img/price_by_residual_load.png)
 
+## What 1 GW of wind or solar does to the price
+
+A cause-and-effect study in R ([write-up](docs/merit-order.md)). Windy and sunny hours also differ in season, time of day and demand, and plants are cut back when prices turn negative. So the study uses only the part of wind and solar output that the weather explains (instrumental variables, with ERA5 weather at 14 points), plus fixed effects for season, hour, day type and week. [The plan](docs/merit-order-plan.md) was frozen with its hash before any model ran.
+
+| January 2019 to November 2026, EUR/MWh per GW | Wind | Solar |
+|---|---|---|
+| Naive, no controls | −2.66 | −2.11 |
+| With controls | −2.58 | −3.98 |
+| **Weather instruments** | **−2.77** (−3.01 to −2.53) | **−4.50** (−4.79 to −4.21) |
+
+![Price change per GW of wind and solar, by year](docs/img/merit_order_by_year.png)
+
+- **2022 stands out:** about 1 EUR/MWh per GW in 2019 and 2020, then 6.4 for wind and 7.2 for solar, when gas was expensive.
+- **One planned check failed:** sunshine a week later seems linked to today's price (12% of the same-hour effect, above the 10% limit). Wind passed, so the solar number is less certain.
+- **Tested:** among 21 R tests, the method must recover a known answer from made-up data.
+
 ## MLOps
 
 - **Tracking:** every training run stores its settings, features, errors, model file and Delta table version.
@@ -167,6 +185,7 @@ make image       # build the Spark image
 make download    # get the SMARD data
 make pipeline    # bronze -> silver -> checks -> gold -> features
 make test        # all tests, about 8 minutes
+make merit-order # the R study; needs R and the packages from analysis/merit_order/install.R
 ```
 
 Training, forecasting and the Databricks setup are explained in the [full report](docs/report.md#13-how-to-run-the-project).
@@ -178,9 +197,10 @@ Training, forecasting and the Databricks setup are explained in the [full report
 - Past inputs may include corrections that SMARD made later, and past publication times can't be verified.
 - Late solar data hurts: if it were always missing, the MAE would be 35.59, worse than "same hour yesterday".
 - The final test is used up; an improved model needs newer data.
+- The merit-order study's solar estimate is less certain, because its placebo check failed narrowly.
 
 ## More
 
-[Full report](docs/report.md) · [Design decisions](docs/decisions.md) · [Market analysis](docs/analysis.md) · [Error analysis](docs/error-analysis.md) · [Promotion rules](docs/promotion-rules.md)
+[Full report](docs/report.md) · [Design decisions](docs/decisions.md) · [Market analysis](docs/analysis.md) · [Error analysis](docs/error-analysis.md) · [Promotion rules](docs/promotion-rules.md) · [Merit-order study](docs/merit-order.md)
 
-Code: [MIT](LICENSE). Data: Bundesnetzagentur | [SMARD.de](https://www.smard.de), CC BY 4.0, not included in this repository.
+Code: [MIT](LICENSE). Data: Bundesnetzagentur | [SMARD.de](https://www.smard.de), CC BY 4.0, not included in this repository. Weather data by [Open-Meteo.com](https://open-meteo.com/) (Copernicus ERA5), CC BY 4.0; the hourly indices built from it are in `analysis/merit_order/`.

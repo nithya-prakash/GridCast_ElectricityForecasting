@@ -17,7 +17,7 @@ Every day around noon, an auction sets Germany's electricity price for each part
 | Data | 2.6 million quarter-hour values in nine series since October 2018 |
 | Safe re-runs | second run on the same data: 0 rows added, 0 changed |
 | Reproducibility | registered model retrained from its MLflow record: identical predictions |
-| Automated tests | 76, all passing on GitHub Actions (27 December 2026) |
+| Automated tests | 83 Python and 21 R tests, all passing on GitHub Actions |
 
 **Status:** the core project is complete: data engineering, data quality, features, models and MLOps. It is a working demonstration, not a production or trading system.
 
@@ -48,7 +48,7 @@ flowchart TB
 
   subgraph CODE["Code quality"]
     direction LR
-    A["GitHub Actions<br/>on every push"] --> Y["Pytest<br/>76 tests"]
+    A["GitHub Actions<br/>on every push"] --> Y["Pytest and testthat<br/>83 + 21 tests"]
   end
 
   LOCAL -->|batch + manifest| DATA
@@ -402,7 +402,7 @@ More reasoning: [docs/decisions.md](decisions.md).
 make image       # Spark, Delta, scikit-learn and MLflow in one Docker image
 make download    # SMARD -> data/ (3,870 files on the first run)
 make pipeline    # bronze -> silver -> reconcile -> quality -> gold -> features
-make test        # all 76 tests, about 3 to 8 minutes
+make test        # all 83 Python tests, about 3 to 8 minutes
 make lint        # code style
 ```
 

@@ -1,0 +1,302 @@
+{
+  "plan": {
+    "file": "docs/merit-order-plan.md",
+    "sha256": "50c5c5f77c374885106790ed1eda046e6683b7f104c6b1899ac507854fcf1b38"
+  },
+  "units": "EUR/MWh per GW of hourly output; 95% intervals with standard errors clustered by week",
+  "window": ["2019-01-01", "2026-11-30"],
+  "hours": {
+    "in_window": 69384,
+    "complete": 69189,
+    "dropped_missing": 195,
+    "m3": 69189,
+    "placebo": 69189,
+    "forecasts": 69188
+  },
+  "weeks": 414,
+  "effects": {
+    "m1_naive": {
+      "wind": {
+        "estimate": -2.659,
+        "se": 0.237,
+        "low": -3.124,
+        "high": -2.193
+      },
+      "solar": {
+        "estimate": -2.115,
+        "se": 0.128,
+        "low": -2.366,
+        "high": -1.863
+      }
+    },
+    "m2_controls": {
+      "wind": {
+        "estimate": -2.577,
+        "se": 0.113,
+        "low": -2.798,
+        "high": -2.355
+      },
+      "solar": {
+        "estimate": -3.983,
+        "se": 0.124,
+        "low": -4.226,
+        "high": -3.739
+      }
+    },
+    "m3_weather": {
+      "wind": {
+        "estimate": -2.771,
+        "se": 0.12,
+        "low": -3.008,
+        "high": -2.534
+      },
+      "solar": {
+        "estimate": -4.5,
+        "se": 0.147,
+        "low": -4.788,
+        "high": -4.212
+      }
+    },
+    "c3_forecasts": {
+      "wind": {
+        "estimate": -2.671,
+        "se": 0.113,
+        "low": -2.894,
+        "high": -2.449
+      },
+      "solar": {
+        "estimate": -4.215,
+        "se": 0.127,
+        "low": -4.465,
+        "high": -3.966
+      }
+    }
+  },
+  "by_year": [
+    {
+      "year": 2019,
+      "hours": 8760,
+      "wind": {
+        "estimate": -0.975,
+        "se": 0.081,
+        "low": -1.137,
+        "high": -0.812
+      },
+      "solar": {
+        "estimate": -1.107,
+        "se": 0.14,
+        "low": -1.387,
+        "high": -0.827
+      },
+      "first_stage_f": {
+        "wind": 680.2,
+        "solar": 223.8
+      }
+    },
+    {
+      "year": 2020,
+      "hours": 8784,
+      "wind": {
+        "estimate": -1.007,
+        "se": 0.057,
+        "low": -1.122,
+        "high": -0.892
+      },
+      "solar": {
+        "estimate": -1.17,
+        "se": 0.153,
+        "low": -1.477,
+        "high": -0.862
+      },
+      "first_stage_f": {
+        "wind": 459.7,
+        "solar": 276.6
+      }
+    },
+    {
+      "year": 2021,
+      "hours": 8760,
+      "wind": {
+        "estimate": -2.55,
+        "se": 0.331,
+        "low": -3.213,
+        "high": -1.886
+      },
+      "solar": {
+        "estimate": -2.307,
+        "se": 0.287,
+        "low": -2.883,
+        "high": -1.731
+      },
+      "first_stage_f": {
+        "wind": 610.1,
+        "solar": 196.6
+      }
+    },
+    {
+      "year": 2022,
+      "hours": 8616,
+      "wind": {
+        "estimate": -6.409,
+        "se": 0.555,
+        "low": -7.522,
+        "high": -5.295
+      },
+      "solar": {
+        "estimate": -7.243,
+        "se": 0.639,
+        "low": -8.525,
+        "high": -5.962
+      },
+      "first_stage_f": {
+        "wind": 413,
+        "solar": 211.7
+      }
+    },
+    {
+      "year": 2023,
+      "hours": 8711,
+      "wind": {
+        "estimate": -2.575,
+        "se": 0.146,
+        "low": -2.867,
+        "high": -2.282
+      },
+      "solar": {
+        "estimate": -3.171,
+        "se": 0.251,
+        "low": -3.675,
+        "high": -2.667
+      },
+      "first_stage_f": {
+        "wind": 563.3,
+        "solar": 227.1
+      }
+    },
+    {
+      "year": 2024,
+      "hours": 8783,
+      "wind": {
+        "estimate": -2.468,
+        "se": 0.245,
+        "low": -2.96,
+        "high": -1.975
+      },
+      "solar": {
+        "estimate": -3.059,
+        "se": 0.27,
+        "low": -3.6,
+        "high": -2.518
+      },
+      "first_stage_f": {
+        "wind": 370.1,
+        "solar": 279.6
+      }
+    },
+    {
+      "year": 2025,
+      "hours": 8758,
+      "wind": {
+        "estimate": -2.631,
+        "se": 0.119,
+        "low": -2.87,
+        "high": -2.392
+      },
+      "solar": {
+        "estimate": -3.636,
+        "se": 0.254,
+        "low": -4.146,
+        "high": -3.127
+      },
+      "first_stage_f": {
+        "wind": 529.2,
+        "solar": 164.7
+      }
+    },
+    {
+      "year": 2026,
+      "hours": 8015,
+      "wind": {
+        "estimate": -3.583,
+        "se": 0.266,
+        "low": -4.117,
+        "high": -3.049
+      },
+      "solar": {
+        "estimate": -4.573,
+        "se": 0.358,
+        "low": -5.292,
+        "high": -3.853
+      },
+      "first_stage_f": {
+        "wind": 478.8,
+        "solar": 271.5
+      }
+    }
+  ],
+  "per_standard_deviation": {
+    "wind_gw": 10.82,
+    "solar_gw": 10.58,
+    "wind_eur_mwh": -29.98,
+    "solar_eur_mwh": -47.59
+  },
+  "checks": {
+    "c1_first_stage_f": {
+      "m3": {
+        "wind": 541.6,
+        "solar": 291.6
+      },
+      "lowest_by_year": 164.7,
+      "passed": true
+    },
+    "c2_placebo": {
+      "ratio": {
+        "wind_onshore_index": 0.0795,
+        "wind_offshore_index": 0.0609,
+        "solar_index": 0.1175
+      },
+      "joint_p": 0.0123,
+      "passed": false
+    },
+    "c4_wu_hausman": {
+      "stat": 581.85,
+      "p": 2.73e-251
+    }
+  },
+  "exploratory": {
+    "note": "Not in the plan: hour x week of year instead of hour x month, added after C2 failed for solar",
+    "c2_placebo": {
+      "ratio": {
+        "wind_onshore_index": 0.0789,
+        "wind_offshore_index": 0.0241,
+        "solar_index": 0.1047
+      },
+      "joint_p": 0.0183,
+      "passed": false
+    },
+    "m3_weather": {
+      "wind": {
+        "estimate": -2.783,
+        "se": 0.124,
+        "low": -3.026,
+        "high": -2.54
+      },
+      "solar": {
+        "estimate": -4.534,
+        "se": 0.146,
+        "low": -4.822,
+        "high": -4.247
+      }
+    }
+  },
+  "expectations": {
+    "e1_both_lower_the_price": true,
+    "e2_weather_model_larger_than_controls": true,
+    "e3_wind_effect_largest_in_2022": true
+  },
+  "software": {
+    "R": "4.6.2",
+    "fixest": "0.14.2",
+    "data.table": "1.18.6.1"
+  }
+}
